@@ -101,7 +101,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 650;
   line-height: 1.2;
 }
@@ -229,17 +229,14 @@ a:focus-visible {
   color: var(--band-muted);
 }
 
-/* The lamp panel is a tilted 3D slab. The lamps stand up from it like keys. */
-.lamps-stage {
+/* A tilted 3D slab: the hero's lamp panel and each project's emblem panel. Under the pointer, it
+   turns toward the visitor. */
+.stage {
   perspective: 75rem;
 }
 
-.lamps {
+.slab {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.625rem;
-  width: 13rem;
   padding: 0.875rem;
   background: var(--band-plate);
   border: 1px solid var(--band-rule);
@@ -250,13 +247,21 @@ a:focus-visible {
 }
 
 /* The slab's thickness: a darker copy of the panel, set back in 3D space. */
-.lamps::before {
+.slab::before {
   content: "";
   position: absolute;
   inset: -1px;
   border-radius: inherit;
   background: #05060a;
   transform: translateZ(-1.25rem);
+}
+
+/* The hero's slab holds the 9bits mark as nine lamps that stand up like keys. */
+.lamps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.625rem;
+  width: 13rem;
 }
 
 .lamps span {
@@ -284,12 +289,12 @@ a:focus-visible {
     animation-delay: calc(0.25s + var(--i) * 0.11s);
   }
 
-  /* Under the pointer, the panel turns toward the visitor. */
-  .lamps {
+  .slab {
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .lamps-stage:hover .lamps {
+  .stage:hover .slab,
+  .project:hover .slab {
     transform: rotateX(12deg) rotateY(-14deg) rotateZ(3deg);
   }
 }
@@ -350,6 +355,7 @@ a:focus-visible {
 .screen {
   display: grid;
   place-items: center;
+  overflow: hidden;
   height: 12.5rem;
   background:
     radial-gradient(12rem 8rem at 50% 50%, color-mix(in srgb, var(--bit) 24%, transparent), transparent 70%),
@@ -357,17 +363,31 @@ a:focus-visible {
     var(--band);
 }
 
+/* A gentler tilt than the hero's, so the small pixel emblem stays easy to read. */
+.screen .slab {
+  padding: 0.75rem;
+  border-radius: 1rem;
+  box-shadow: -1.5rem 2rem 2.5rem rgb(0 0 0 / 0.5);
+  transform: rotateX(16deg) rotateY(-18deg) rotateZ(3deg);
+}
+
+/* Each lit pixel has a darker copy drawn just below it, so it stands up like a lamp key. */
 .emblem {
-  width: 7.5rem;
-  height: 7.5rem;
-  filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--bit) 70%, transparent));
+  display: block;
+  width: 7rem;
+  filter: drop-shadow(0 0 0.5rem color-mix(in srgb, var(--bit) 60%, transparent));
+  transform: translateZ(0.25rem);
 }
 
-.emblem-off {
-  fill: rgb(255 255 255 / 0.06);
+.emblem .off {
+  fill: var(--lamp-off);
 }
 
-.emblem-on {
+.emblem .on-side {
+  fill: color-mix(in srgb, var(--bit) 55%, #000);
+}
+
+.emblem .on {
   fill: var(--bit);
 }
 
@@ -386,9 +406,32 @@ a:focus-visible {
 .project-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.25rem 1.5rem;
   margin-top: auto;
   padding-top: 0.75rem;
+}
+
+/* The GitHub mark as a link to the source code. GitHub's brand rules allow the mark only in grey,
+   black, or white: --muted is grey, and --ink is near black or near white. */
+.repo-link {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: var(--muted);
+}
+
+.repo-link:hover {
+  color: var(--ink);
+}
+
+.repo-link svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
 }
 
 .project-links span {

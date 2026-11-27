@@ -11,6 +11,14 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <!-- The GitHub mark from Primer Octicons (MIT). GitHub's brand rules: keep its shape as is, and
+       show it only in grey, black, or white. -->
+  <svg aria-hidden="true" style="display: none">
+    <symbol id="github-mark" viewBox="0 0 24 24">
+      <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+    </symbol>
+  </svg>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/"><img src="/mark.svg" alt="">9bits</a>
@@ -28,8 +36,8 @@
           <h1>We build <span class="nowrap">open-source</span> developer tools.</h1>
           <p>Each project has its own website and its source code on GitHub.</p>
         </div>
-        <div class="lamps-stage" aria-hidden="true">
-          <div class="lamps">
+        <div class="stage" aria-hidden="true">
+          <div class="slab lamps">
             <span class="on" style="--i: 0"></span>
             <span class="on" style="--i: 1"></span>
             <span class="on" style="--i: 2"></span>
@@ -49,36 +57,50 @@
         <h2>Projects</h2>
         <ul class="projects">
           <li class="project" style="--bit: var(--lepticons)">
-            <div class="screen" aria-hidden="true">
-              <!-- A heart in 7x7 pixels. -->
-              <svg class="emblem" viewBox="0 0 68 68">
-                <path class="emblem-off" d="M0 0h8v8h-8zM10 0h8v8h-8zM20 0h8v8h-8zM30 0h8v8h-8zM40 0h8v8h-8zM50 0h8v8h-8zM60 0h8v8h-8zM0 10h8v8h-8zM30 10h8v8h-8zM60 10h8v8h-8zM0 40h8v8h-8zM60 40h8v8h-8zM0 50h8v8h-8zM10 50h8v8h-8zM50 50h8v8h-8zM60 50h8v8h-8zM0 60h8v8h-8zM10 60h8v8h-8zM20 60h8v8h-8zM40 60h8v8h-8zM50 60h8v8h-8zM60 60h8v8h-8z"/>
-                <path class="emblem-on" d="M10 10h8v8h-8zM20 10h8v8h-8zM40 10h8v8h-8zM50 10h8v8h-8zM0 20h8v8h-8zM10 20h8v8h-8zM20 20h8v8h-8zM30 20h8v8h-8zM40 20h8v8h-8zM50 20h8v8h-8zM60 20h8v8h-8zM0 30h8v8h-8zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM40 30h8v8h-8zM50 30h8v8h-8zM60 30h8v8h-8zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM50 40h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8zM30 60h8v8h-8z"/>
-              </svg>
+            <div class="screen stage" aria-hidden="true">
+              <div class="slab">
+                <!-- A heart in 7x7 pixels. -->
+                <svg class="emblem" viewBox="0 0 68 70">
+                  <defs>
+                    <path id="heart-off" d="M0 0h8v8h-8zM10 0h8v8h-8zM20 0h8v8h-8zM30 0h8v8h-8zM40 0h8v8h-8zM50 0h8v8h-8zM60 0h8v8h-8zM0 10h8v8h-8zM30 10h8v8h-8zM60 10h8v8h-8zM0 40h8v8h-8zM60 40h8v8h-8zM0 50h8v8h-8zM10 50h8v8h-8zM50 50h8v8h-8zM60 50h8v8h-8zM0 60h8v8h-8zM10 60h8v8h-8zM20 60h8v8h-8zM40 60h8v8h-8zM50 60h8v8h-8zM60 60h8v8h-8z"/>
+                    <path id="heart-on" d="M10 10h8v8h-8zM20 10h8v8h-8zM40 10h8v8h-8zM50 10h8v8h-8zM0 20h8v8h-8zM10 20h8v8h-8zM20 20h8v8h-8zM30 20h8v8h-8zM40 20h8v8h-8zM50 20h8v8h-8zM60 20h8v8h-8zM0 30h8v8h-8zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM40 30h8v8h-8zM50 30h8v8h-8zM60 30h8v8h-8zM10 40h8v8h-8zM20 40h8v8h-8zM30 40h8v8h-8zM40 40h8v8h-8zM50 40h8v8h-8zM20 50h8v8h-8zM30 50h8v8h-8zM40 50h8v8h-8zM30 60h8v8h-8z"/>
+                  </defs>
+                  <use href="#heart-off" class="off"/>
+                  <use href="#heart-on" class="on-side" y="1.5"/>
+                  <use href="#heart-on" class="on"/>
+                </svg>
+              </div>
             </div>
             <div class="project-body">
               <h3>Lepticons</h3>
               <p>Lucide icons as components for Leptos, the Rust web framework. It includes about 1,900 icons, an icon picker, and animations.</p>
               <p class="project-links">
                 <a href="https://lepticons.9bits.cc/">lepticons.9bits.cc</a>
-                <a href="https://github.com/eugener/lepticons">Source code</a>
+                <a class="repo-link" href="https://github.com/eugener/lepticons" aria-label="Lepticons source code on GitHub" title="Lepticons source code on GitHub"><svg aria-hidden="true"><use href="#github-mark"/></svg></a>
               </p>
             </div>
           </li>
           <li class="project" style="--bit: var(--bitfort)">
-            <div class="screen" aria-hidden="true">
-              <!-- A padlock in 7x7 pixels. -->
-              <svg class="emblem" viewBox="0 0 68 68">
-                <path class="emblem-off" d="M0 0h8v8h-8zM10 0h8v8h-8zM50 0h8v8h-8zM60 0h8v8h-8zM0 10h8v8h-8zM20 10h8v8h-8zM30 10h8v8h-8zM40 10h8v8h-8zM60 10h8v8h-8zM0 20h8v8h-8zM20 20h8v8h-8zM30 20h8v8h-8zM40 20h8v8h-8zM60 20h8v8h-8zM30 40h8v8h-8zM30 50h8v8h-8z"/>
-                <path class="emblem-on" d="M20 0h8v8h-8zM30 0h8v8h-8zM40 0h8v8h-8zM10 10h8v8h-8zM50 10h8v8h-8zM10 20h8v8h-8zM50 20h8v8h-8zM0 30h8v8h-8zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM40 30h8v8h-8zM50 30h8v8h-8zM60 30h8v8h-8zM0 40h8v8h-8zM10 40h8v8h-8zM20 40h8v8h-8zM40 40h8v8h-8zM50 40h8v8h-8zM60 40h8v8h-8zM0 50h8v8h-8zM10 50h8v8h-8zM20 50h8v8h-8zM40 50h8v8h-8zM50 50h8v8h-8zM60 50h8v8h-8zM0 60h8v8h-8zM10 60h8v8h-8zM20 60h8v8h-8zM30 60h8v8h-8zM40 60h8v8h-8zM50 60h8v8h-8zM60 60h8v8h-8z"/>
-              </svg>
+            <div class="screen stage" aria-hidden="true">
+              <div class="slab">
+                <!-- A padlock in 7x7 pixels. -->
+                <svg class="emblem" viewBox="0 0 68 70">
+                  <defs>
+                    <path id="lock-off" d="M0 0h8v8h-8zM10 0h8v8h-8zM50 0h8v8h-8zM60 0h8v8h-8zM0 10h8v8h-8zM20 10h8v8h-8zM30 10h8v8h-8zM40 10h8v8h-8zM60 10h8v8h-8zM0 20h8v8h-8zM20 20h8v8h-8zM30 20h8v8h-8zM40 20h8v8h-8zM60 20h8v8h-8zM30 40h8v8h-8zM30 50h8v8h-8z"/>
+                    <path id="lock-on" d="M20 0h8v8h-8zM30 0h8v8h-8zM40 0h8v8h-8zM10 10h8v8h-8zM50 10h8v8h-8zM10 20h8v8h-8zM50 20h8v8h-8zM0 30h8v8h-8zM10 30h8v8h-8zM20 30h8v8h-8zM30 30h8v8h-8zM40 30h8v8h-8zM50 30h8v8h-8zM60 30h8v8h-8zM0 40h8v8h-8zM10 40h8v8h-8zM20 40h8v8h-8zM40 40h8v8h-8zM50 40h8v8h-8zM60 40h8v8h-8zM0 50h8v8h-8zM10 50h8v8h-8zM20 50h8v8h-8zM40 50h8v8h-8zM50 50h8v8h-8zM60 50h8v8h-8zM0 60h8v8h-8zM10 60h8v8h-8zM20 60h8v8h-8zM30 60h8v8h-8zM40 60h8v8h-8zM50 60h8v8h-8zM60 60h8v8h-8z"/>
+                  </defs>
+                  <use href="#lock-off" class="off"/>
+                  <use href="#lock-on" class="on-side" y="1.5"/>
+                  <use href="#lock-on" class="on"/>
+                </svg>
+              </div>
             </div>
             <div class="project-body">
               <h3>BitFort</h3>
               <p>Encrypted .env files that you can commit to Git. BitFort decrypts your secrets when your app runs and stores no plaintext copy.</p>
               <p class="project-links">
                 <span>bitfort.dev (coming soon)</span>
-                <a href="https://github.com/9bits-labs/bitfort">Source code</a>
+                <a class="repo-link" href="https://github.com/9bits-labs/bitfort" aria-label="BitFort source code on GitHub" title="BitFort source code on GitHub"><svg aria-hidden="true"><use href="#github-mark"/></svg></a>
               </p>
             </div>
           </li>

@@ -53,6 +53,22 @@ test('home page names its projects and shows an emblem for each', async ({ page 
   await expect(page.locator('.project .emblem')).toHaveCount(2);
 });
 
+test('each project links to its source code with the GitHub mark', async ({ page }) => {
+  await page.goto('/');
+  for (const [name, href] of [
+    ['Lepticons', 'https://github.com/eugener/lepticons'],
+    ['BitFort', 'https://github.com/9bits-labs/bitfort'],
+  ]) {
+    const link = page.getByRole('link', { name: `${name} source code on GitHub` });
+    await expect(link).toHaveAttribute('href', href);
+    // A <use> that does not find the #github-mark symbol draws nothing and has a width of 0.
+    const width = await link
+      .locator('use')
+      .evaluate((use: SVGGraphicsElement) => use.getBBox().width);
+    expect(width).toBeGreaterThan(0);
+  }
+});
+
 test('an unknown path returns 404 with the not-found page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);
@@ -87,13 +103,20 @@ test('the lamps do not move when the visitor asks for reduced motion', async ({ 
   expect(await motion()).toEqual({ animation: 'none', transition: '0s' });
 });
 
-test('the lamp panel turns toward the visitor under the pointer', async ({ page }) => {
-  const transform = () =>
-    page.locator('.lamps').evaluate((panel) => getComputedStyle(panel).transform);
+test('each slab turns toward the visitor under the pointer', async ({ page }) => {
   await page.goto('/');
-  const resting = await transform();
-  await page.locator('.lamps-stage').hover();
-  await expect.poll(transform).not.toBe(resting);
+  // The hero panel turns under the pointer; each project's panel turns when its card does.
+  for (const [target, slab] of [
+    ['.hero .stage', '.hero .slab'],
+    ['.project >> nth=0', '.project >> nth=0 >> .slab'],
+    ['.project >> nth=1', '.project >> nth=1 >> .slab'],
+  ]) {
+    const transform = () =>
+      page.locator(slab).evaluate((panel) => getComputedStyle(panel).transform);
+    const resting = await transform();
+    await page.locator(target).hover();
+    await expect.poll(transform, target).not.toBe(resting);
+  }
 });
 
 // Apple reviews the site by hand, so every link on it must work. This test needs network access.
