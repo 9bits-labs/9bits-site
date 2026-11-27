@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11">
+  <!-- The 9bits mark: nine bits in a 3x3 grid, lit to draw a 9. The lit color is the lamp color in styles.css. -->
+  <style>
+    .on { fill: #ffb020; }
+    .off { fill: #8b93a1; fill-opacity: 0.35; }
+  </style>
+  <rect class="on" x="0" y="0" width="3" height="3" rx="0.5"/>
+  <rect class="on" x="4" y="0" width="3" height="3" rx="0.5"/>
+  <rect class="on" x="8" y="0" width="3" height="3" rx="0.5"/>
+  <rect class="on" x="0" y="4" width="3" height="3" rx="0.5"/>
+  <rect class="on" x="4" y="4" width="3" height="3" rx="0.5"/>
+  <rect class="on" x="8" y="4" width="3" height="3" rx="0.5"/>
+  <rect class="off" x="0" y="8" width="3" height="3" rx="0.5"/>
+  <rect class="off" x="4" y="8" width="3" height="3" rx="0.5"/>
+  <rect class="on" x="8" y="8" width="3" height="3" rx="0.5"/>
+</svg>

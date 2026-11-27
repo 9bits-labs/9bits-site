@@ -1,0 +1,14 @@
+// The site is the static files in public/, served by Workers static assets. There is no Worker
+// script, so Cloudflare's asset router answers every request.
+{
+  "name": "9bits-site",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./public",
+    // A missing path gets public/404.html with status 404.
+    "not_found_handling": "404-page"
+  },
+  // `wrangler deploy` attaches the domain and its certificate. The 9bits.dev zone must be on the
+  // same Cloudflare account.
+  "routes": [{ "pattern": "9bits.dev", "custom_domain": true }]
+}
