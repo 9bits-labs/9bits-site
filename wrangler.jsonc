@@ -3,6 +3,9 @@
 {
   "name": "9bits-site",
   "compatibility_date": "2026-11-27",
+  // `wrangler dev` and `wrangler deploy` run the build first, so they never serve or upload an old
+  // dist/. `wrangler dev` runs it again after each change in src/.
+  "build": { "command": "node build.mjs", "watch_dir": "src" },
   "assets": {
     "directory": "./dist",
     // A missing path gets dist/404.html with status 404.

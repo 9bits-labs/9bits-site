@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "dev": "npm run build && wrangler dev",
+    "dev": "wrangler dev",
     "test": "playwright test --grep-invert @links",
+    "test:build": "node --test build.test.mjs",
     "test:links": "playwright test --grep @links",
-    "check": "npm run build && wrangler deploy --dry-run && npm test",
+    "check": "npm run test:build && wrangler deploy --dry-run && npm test",
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {

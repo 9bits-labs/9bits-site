@@ -3,19 +3,20 @@
 The company website of 9bits LLC, live at [9bits.dev](https://9bits.dev). It lists the company's
 open-source projects and links to each project's own website and source code.
 
-The site is static HTML and CSS in `src/`, built into `dist/` by `build.mjs`, served by Cloudflare Workers static assets. There is
-no build step and no Worker script.
+The site is static HTML and CSS in `src/`. `build.mjs` builds it into `dist/`, and Cloudflare
+Workers static assets serve `dist/`. There is no Worker script. `wrangler dev` and `wrangler deploy`
+run the build first.
 
 The heading font is Bricolage Grotesque under the SIL Open Font License (`src/fonts/OFL.txt`).
-The site serves it from `src/fonts/`.
+Its source is `src/fonts/`, and the site serves it from `dist/fonts/`.
 
 ## Commands
 
 ```bash
 npm install
 npx playwright install chromium   # once, for the tests
-npm run dev                       # build, then a local server at http://localhost:8787
-npm run check                     # build, wrangler dry run, then the Playwright tests
+npm run dev                       # local server at http://localhost:8787, rebuilt on each change
+npm run check                     # build tests, wrangler dry run, then the Playwright tests
 npm run test:links                # open every link on the site (needs network access)
 npm run deploy                    # npm run check, then wrangler deploy
 ```
