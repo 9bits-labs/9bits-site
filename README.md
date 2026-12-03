@@ -26,6 +26,10 @@ npm run deploy                    # npm run check, then wrangler deploy
 `npm run check` is the verification a deploy needs. It does not open outside links, so an outage at
 another site cannot block a deploy. Run `npm run test:links` before a deploy that changes links.
 
+GitHub Actions (`.github/workflows/check.yml`) runs `npm run check` on each pull request and each
+push to `main`, and `npm run test:links` every Monday. A pull request needs a passing `check` job
+before it can merge into `main`.
+
 ## Deploy
 
 1. Run `npx wrangler login` once.
