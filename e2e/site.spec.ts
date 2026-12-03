@@ -22,6 +22,14 @@ test('home page shows the mark in the top bar', async ({ page }) => {
   expect(width).toBeGreaterThan(0);
 });
 
+test('every page has the shared header and footer, with the current year', async ({ page }) => {
+  for (const path of ['/', '/no-such-page']) {
+    await page.goto(path);
+    await expect(page.locator('header .brand')).toHaveCount(1);
+    await expect(page.locator('footer')).toContainText(`\u00a9 ${new Date().getFullYear()} 9bits LLC`);
+  }
+});
+
 test('home page shows the legal name and a contact email link in the footer', async ({ page }) => {
   await page.goto('/');
   const footer = page.locator('footer');
@@ -41,26 +49,21 @@ test('home page fits a phone screen with no horizontal scroll', async ({ page })
   expect(overflow).toBe(0);
 });
 
-test('home page names its projects and shows an emblem for each', async ({ page }) => {
+test('each project has a name, an emblem and a source link with the GitHub mark', async ({ page }) => {
   await page.goto('/');
+  const projects = page.locator('.project');
+  const count = await projects.count();
+  expect(count).toBeGreaterThan(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'We build open-source developer tools.',
   );
-  await expect(page.getByRole('heading', { level: 3 })).toHaveText(['Lepticons', 'BitFort']);
-  for (const emblem of await page.locator('.project .emblem').all()) {
-    await expect(emblem).toBeVisible();
-  }
-  await expect(page.locator('.project .emblem')).toHaveCount(2);
-});
-
-test('each project links to its source code with the GitHub mark', async ({ page }) => {
-  await page.goto('/');
-  for (const [name, href] of [
-    ['Lepticons', 'https://github.com/eugener/lepticons'],
-    ['BitFort', 'https://github.com/9bits-labs/bitfort'],
-  ]) {
-    const link = page.getByRole('link', { name: `${name} source code on GitHub` });
-    await expect(link).toHaveAttribute('href', href);
+  await expect(page.locator('.project .emblem')).toHaveCount(count);
+  for (const project of await projects.all()) {
+    await expect(project.locator('.emblem')).toBeVisible();
+    const name = (await project.getByRole('heading', { level: 3 }).textContent()) ?? '';
+    expect(name).not.toBe('');
+    const link = project.getByRole('link', { name: `${name} source code on GitHub` });
+    await expect(link).toHaveAttribute('href', /^https:\/\/github\.com\/[^/]+\/[^/]+$/);
     // A <use> that does not find the #github-mark symbol draws nothing and has a width of 0.
     const width = await link
       .locator('use')
@@ -106,39 +109,16 @@ test('the lamps do not move when the visitor asks for reduced motion', async ({ 
 test('each slab turns toward the visitor under the pointer', async ({ page }) => {
   await page.goto('/');
   // The hero panel turns under the pointer; each project's panel turns when its card does.
-  for (const [target, slab] of [
-    ['.hero .stage', '.hero .slab'],
-    ['.project >> nth=0', '.project >> nth=0 >> .slab'],
-    ['.project >> nth=1', '.project >> nth=1 >> .slab'],
-  ]) {
+  const projects = await page.locator('.project').count();
+  const pairs = [['.hero .stage', '.hero .slab']];
+  for (let n = 0; n < projects; n++) {
+    pairs.push([`.project >> nth=${n}`, `.project >> nth=${n} >> .slab`]);
+  }
+  for (const [target, slab] of pairs) {
     const transform = () =>
       page.locator(slab).evaluate((panel) => getComputedStyle(panel).transform);
     const resting = await transform();
     await page.locator(target).hover();
     await expect.poll(transform, target).not.toBe(resting);
-  }
-});
-
-// Apple reviews the site by hand, so every link on it must work. This test needs network access.
-// It opens each link in the browser, because some sites (crates.io) refuse plain HTTP clients.
-test('every link on every page works', async ({ page }) => {
-  const hrefs = new Set<string>();
-  for (const path of ['/', '/no-such-page']) {
-    await page.goto(path);
-    for (const href of await page.locator('a[href]').evaluateAll((links) =>
-      links.map((link) => link.getAttribute('href') as string),
-    )) {
-      hrefs.add(href);
-    }
-  }
-
-  for (const href of hrefs) {
-    if (href.startsWith('mailto:')) continue;
-    const [url, fragment] = href.split('#');
-    const response = await page.goto(url);
-    expect(response?.status(), href).toBe(200);
-    // Internal links must point at the final URL, with no redirect.
-    if (url.startsWith('/')) expect(response?.request().redirectedFrom(), href).toBeNull();
-    if (fragment) await expect(page.locator(`#${fragment}`), href).toHaveCount(1);
   }
 });

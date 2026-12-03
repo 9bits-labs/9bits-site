@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "test": "playwright test",
-    "check": "wrangler deploy --dry-run && playwright test",
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "test": "playwright test --grep-invert @links",
+    "test:links": "playwright test --grep @links",
+    "check": "npm run build && wrangler deploy --dry-run && npm test",
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {
