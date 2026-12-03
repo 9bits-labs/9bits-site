@@ -115,6 +115,16 @@ p + p {
   white-space: nowrap;
 }
 
+/* Text for screen readers and translation tools only, such as the name of an icon link. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 a {
   color: var(--link);
   text-underline-offset: 0.15em;
@@ -174,14 +184,14 @@ a:focus-visible {
 }
 
 .topbar nav a,
-.bottombar a {
+.bottombar nav a {
   color: var(--band-muted);
   font-size: 0.9375rem;
   text-decoration: none;
 }
 
 .topbar nav a:hover,
-.bottombar a:hover {
+.bottombar nav a:hover {
   color: var(--band-ink);
 }
 
@@ -275,7 +285,7 @@ a:focus-visible {
 }
 
 .lamps .on {
-  background: linear-gradient(var(--lamp-top), var(--lamp));
+  background: linear-gradient(to bottom, var(--lamp-top), var(--lamp));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.5),
     0 0.3rem 0 var(--lamp-side),

@@ -5,13 +5,15 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "wrangler dev",
+    "lint": "biome lint",
     "test": "playwright test --grep-invert @links",
     "test:build": "node --test build.test.mjs",
     "test:links": "playwright test --grep @links",
-    "check": "npm run test:build && wrangler deploy --dry-run && npm test",
+    "check": "npm run lint && npm run test:build && wrangler deploy --dry-run && npm test",
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@playwright/test": "^1.65.1",
     "wrangler": "^4.168.0"
   }

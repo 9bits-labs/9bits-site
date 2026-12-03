@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11">
+  <title>9bits</title>
   <!-- The 9bits mark: nine bits in a 3x3 grid, lit to draw a 9. The lit color is the lamp color in styles.css. -->
   <style>
     .on { fill: #ffb020; }
