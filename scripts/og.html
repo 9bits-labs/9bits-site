@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The share image (src/og.png, 1200x630): the home page's hero, drawn with the site's own CSS.
+     scripts/images.mjs renders it. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>9bits share image</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .hero { display: flex; align-items: center; height: 630px; }
+    .hero .hero-inner { padding-top: 0; padding-bottom: 0; }
+    .brand { margin-bottom: 2.5rem; font-size: 2rem; }
+    .brand img { width: 2.5rem; height: 2.5rem; }
+    .hero .domain { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="brand"><img src="/mark.svg" alt="">9bits</div>
+        <h1>We build <span class="nowrap">open-source</span> developer tools.</h1>
+        <p class="domain">9bits.dev</p>
+      </div>
+      <div class="stage">
+        <div class="slab lamps">
+          <span class="on"></span>
+          <span class="on"></span>
+          <span class="on"></span>
+          <span class="on"></span>
+          <span class="on"></span>
+          <span class="on"></span>
+          <span></span>
+          <span></span>
+          <span class="on"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -103,6 +103,28 @@ test('every page links the icons, and the site serves them', async ({ page, requ
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
 });
 
+test('home page has a share preview whose image the site serves', async ({ page, request }) => {
+  await page.goto('/');
+  const meta = (property: string) =>
+    page.locator(`meta[property="${property}"]`).getAttribute('content');
+  expect(await meta('og:url')).toBe('https://9bits.dev/');
+  expect(await meta('og:title')).toBe(await page.title());
+  expect(await meta('og:description')).toBe(
+    await page.locator('meta[name="description"]').getAttribute('content'),
+  );
+  // Chat apps fetch the image from the address in the tag, so it must be absolute.
+  expect(await meta('og:image')).toBe('https://9bits.dev/og.png');
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    'content',
+    'summary_large_image',
+  );
+  const png = await (await request.get('/og.png')).body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+    Number(await meta('og:image:width')),
+    Number(await meta('og:image:height')),
+  ]);
+});
+
 test('an unknown path returns 404 with the not-found page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);

@@ -1,11 +1,12 @@
 // Renders the site's raster images into src/ from mark.svg and the site's own CSS, so they always
-// match the vector mark. Run `npm run images` after a change to the mark.
-import { writeFile } from 'node:fs/promises';
+// match the vector mark and the hero. Run `npm run images` after a change to either.
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
-const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
+const scripts = path.dirname(fileURLToPath(import.meta.url));
+const src = path.join(scripts, '..', 'src');
 const origin = 'http://site.test';
 
 const browser = await chromium.launch();
@@ -51,6 +52,12 @@ await writeFile(path.join(src, 'favicon.ico'), ico(await render(mark(''), 32, 32
 await writeFile(
   path.join(src, 'apple-touch-icon.png'),
   await render(mark('box-sizing:border-box;height:180px;padding:34px;background:#101318'), 180, 180),
+);
+
+// Link previews in chat apps and social sites show this; 1200x630 is the size they expect.
+await writeFile(
+  path.join(src, 'og.png'),
+  await render(await readFile(path.join(scripts, 'og.html'), 'utf8'), 1200, 630),
 );
 
 await browser.close();
