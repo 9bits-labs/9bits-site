@@ -83,6 +83,26 @@ test('each project has a name, an emblem and a source link with the GitHub mark'
   }
 });
 
+test('every page links the icons, and the site serves them', async ({ page, request }) => {
+  for (const path of ['/', '/no-such-page']) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="icon"][href="/favicon.ico"]')).toHaveCount(1);
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      'href',
+      '/apple-touch-icon.png',
+    );
+  }
+  // An .ico file starts with 00 00 01 00; byte 6 holds the width of its first image.
+  const ico = await (await request.get('/favicon.ico')).body();
+  expect([...ico.subarray(0, 4)]).toEqual([0, 0, 1, 0]);
+  expect(ico[6]).toBe(32);
+  // A PNG stores its width and height at bytes 16 and 20.
+  const touch = await request.get('/apple-touch-icon.png');
+  expect(touch.headers()['content-type']).toBe('image/png');
+  const png = await touch.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+});
+
 test('an unknown path returns 404 with the not-found page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);

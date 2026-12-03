@@ -16,8 +16,10 @@ Its source is `src/fonts/`, and the site serves it from `dist/fonts/`.
 npm install
 npx playwright install chromium   # once, for the tests
 npm run dev                       # local server at http://localhost:8787, rebuilt on each change
-npm run check                     # build tests, wrangler dry run, then the Playwright tests
+npm run lint                      # Biome
+npm run check                     # lint, build tests, wrangler dry run, then the Playwright tests
 npm run test:links                # open every link on the site (needs network access)
+npm run images                    # render favicon.ico and apple-touch-icon.png from src/mark.svg
 npm run deploy                    # npm run check, then wrangler deploy
 ```
 

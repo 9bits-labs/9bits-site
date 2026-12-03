@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "wrangler dev",
+    "images": "node scripts/images.mjs",
     "lint": "biome lint",
     "test": "playwright test --grep-invert @links",
     "test:build": "node --test build.test.mjs",
