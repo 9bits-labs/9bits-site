@@ -134,6 +134,19 @@ test('the font is cached for a year, and the headers file is not served', async 
   expect((await request.get('/_headers')).status()).toBe(404);
 });
 
+test('every page sends the security headers', async ({ request }) => {
+  for (const path of ['/', '/no-such-page']) {
+    const headers = (await request.get(path)).headers();
+    const csp = headers['content-security-policy'] ?? '';
+    expect(csp, path).toContain("default-src 'self'");
+    expect(csp, path).toContain("frame-ancestors 'none'");
+    expect(csp, path).toContain("object-src 'none'");
+    expect(headers['x-frame-options'], path).toBe('DENY');
+    expect(headers['x-content-type-options'], path).toBe('nosniff');
+    expect(headers['referrer-policy'], path).toBe('strict-origin-when-cross-origin');
+  }
+});
+
 test('an unknown path returns 404 with the not-found page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);

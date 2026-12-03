@@ -1,6 +1,17 @@
 # Response headers for Cloudflare Workers static assets. Cloudflare reads this file and does not
 # serve it.
 
+# The site loads only its own files, plus what Cloudflare adds on the live site: an inline bot
+# detection script, and the Web Analytics script from static.cloudflareinsights.com. The inline
+# script changes on each request and a static file cannot give it a nonce, so scripts allow
+# 'unsafe-inline'. Inline styles hold the per-project colors and the lamp timing.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
 # The font file never changes under this name, so browsers can keep it for a year. To change the
 # font, give the new file a new name.
 /fonts/*
