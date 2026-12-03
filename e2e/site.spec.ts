@@ -125,6 +125,15 @@ test('home page has a share preview whose image the site serves', async ({ page,
   ]);
 });
 
+test('the font is cached for a year, and the headers file is not served', async ({ request }) => {
+  const font = await request.get('/fonts/bricolage-grotesque.woff2');
+  expect(font.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+  // Pages must stay revalidated, so a deploy shows at once.
+  const home = await request.get('/');
+  expect(home.headers()['cache-control']).not.toContain('immutable');
+  expect((await request.get('/_headers')).status()).toBe(404);
+});
+
 test('an unknown path returns 404 with the not-found page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);
