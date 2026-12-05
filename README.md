@@ -30,6 +30,9 @@ GitHub Actions (`.github/workflows/check.yml`) runs `npm run check` on each pull
 push to `main`, and `npm run test:links` every Monday. A pull request needs a passing `check` job
 before it can merge into `main`.
 
+Dependabot (`.github/dependabot.yml`) opens pull requests each Monday for new versions of the npm
+tools and of the GitHub Actions. It waits a week after each release.
+
 ## Deploy
 
 1. Run `npx wrangler login` once.
