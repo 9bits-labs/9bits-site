@@ -14,8 +14,8 @@
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@playwright/test": "^1.65.1",
-    "wrangler": "^4.168.0"
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.65.2",
+    "wrangler": "^4.171.0"
   }
 }
