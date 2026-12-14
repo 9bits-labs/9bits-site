@@ -16,6 +16,6 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@playwright/test": "^1.65.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.1"
   }
 }
