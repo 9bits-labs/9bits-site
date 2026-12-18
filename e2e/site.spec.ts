@@ -70,15 +70,19 @@ test('each project has a name, an emblem and a source link with the GitHub mark'
       .evaluate((use: SVGGraphicsElement) => use.getBBox().width);
     expect(width).toBeGreaterThan(0);
   }
-  // The exact projects and repositories, so a link to the wrong repository fails.
+  // The exact projects, repositories and sites, so a link to the wrong place fails.
   await expect(projects.getByRole('heading', { level: 3 })).toHaveText(['Lepticons', 'BitFort']);
-  for (const [name, href] of [
-    ['Lepticons', 'https://github.com/eugener/lepticons'],
-    ['BitFort', 'https://github.com/9bits-labs/bitfort'],
+  for (const [name, repo, site] of [
+    ['Lepticons', 'https://github.com/eugener/lepticons', 'https://lepticons.9bits.dev/'],
+    ['BitFort', 'https://github.com/9bits-labs/bitfort', 'https://bitfort.dev/'],
   ]) {
     await expect(page.getByRole('link', { name: `${name} source code on GitHub` })).toHaveAttribute(
       'href',
-      href,
+      repo,
+    );
+    await expect(page.getByRole('link', { name: new URL(site).host, exact: true })).toHaveAttribute(
+      'href',
+      site,
     );
   }
 });
