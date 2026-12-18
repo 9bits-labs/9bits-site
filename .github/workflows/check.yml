@@ -3,7 +3,7 @@ name: check
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [develop, main]
   # Every Monday, open every link on the site, so a dead outside link shows up without a deploy.
   schedule:
     - cron: "0 9 * * 1"
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   # The same verification that `npm run deploy` runs: lint, build tests, wrangler dry run, and the
-  # Playwright tests. Branch protection on main requires this job.
+  # Playwright tests. Branch protection on develop and main requires this job.
   check:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest

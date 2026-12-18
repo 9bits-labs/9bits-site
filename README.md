@@ -27,8 +27,9 @@ npm run deploy                    # npm run check, then wrangler deploy
 another site cannot block a deploy. Run `npm run test:links` before a deploy that changes links.
 
 GitHub Actions (`.github/workflows/check.yml`) runs `npm run check` on each pull request and each
-push to `main`, and `npm run test:links` every Monday. A pull request needs a passing `check` job
-before it can merge into `main`.
+push to `develop` or `main`, and `npm run test:links` every Monday. Work goes to `develop`, the
+default branch, through a pull request with a passing `check` job. A release fast-forwards `main`
+to `develop`, so `main` holds only commits that passed `check`; deploy from `main`.
 
 Dependabot (`.github/dependabot.yml`) opens pull requests each Monday for new versions of the npm
 tools and of the GitHub Actions. It waits a week after each release.
@@ -36,7 +37,7 @@ tools and of the GitHub Actions. It waits a week after each release.
 ## Deploy
 
 1. Run `npx wrangler login` once.
-2. Run `npm run deploy`. Wrangler attaches `9bits.dev` as a custom domain and issues its
+2. On `main`, run `npm run deploy`. Wrangler attaches `9bits.dev` as a custom domain and issues its
    certificate.
 
 ## Editing pages
