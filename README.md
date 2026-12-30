@@ -20,6 +20,8 @@ npm run lint                      # Biome
 npm run check                     # lint, build tests, wrangler dry run, then the Playwright tests
 npm run test:links                # open every link on the site (needs network access)
 npm run images                    # render the icons and the share image (og.png) into src/
+npm run test:blocklist            # the blocklist script's tests
+node scripts/blocklist.mjs --dry-run  # fetch and check the Spamhaus feeds, change nothing
 npm run deploy                    # npm run check, then wrangler deploy
 ```
 
@@ -39,6 +41,31 @@ tools and of the GitHub Actions. It waits a week after each release.
 1. Run `npx wrangler login` once.
 2. On `main`, run `npm run deploy`. Wrangler attaches `9bits.dev` as a custom domain and issues its
    certificate.
+
+## Blocklist
+
+A WAF custom rule on the 9bits.dev zone blocks the networks that criminals control: the Spamhaus
+DROP lists ("Don't Route Or Peer"), (c) The Spamhaus Project, free to use with credit
+([terms](https://www.spamhaus.org/drop/terms/)). `scripts/blocklist.mjs` keeps the account IP list
+`spamhaus_drop` equal to both DROP feeds, and `.github/workflows/blocklist.yml` runs it once a day.
+Each list item names its SBL record. The Cloudflare call replaces every item in the list, so the
+script stops before it unless both feeds parse completely and hold a normal number of networks; a
+failed run leaves the list as it was.
+
+Set it up once:
+
+1. In the Cloudflare dashboard, create an account IP list named `spamhaus_drop`, with the
+   description "Spamhaus DROP, (c) The Spamhaus Project".
+2. Create an API token with only the permission Account Filter Lists: Edit, for this account, with
+   an expiry date.
+3. In this repository, set the secret `CLOUDFLARE_LIST_TOKEN` to the token and the variable
+   `CLOUDFLARE_ACCOUNT_ID` to the account ID.
+4. Run the workflow once by hand: `gh workflow run blocklist.yml`.
+5. On the 9bits.dev zone, add a WAF custom rule with the expression `ip.src in $spamhaus_drop` and
+   the action Block.
+
+GitHub turns off a scheduled workflow in a public repository after 60 days with no activity in
+the repository.
 
 ## Editing pages
 

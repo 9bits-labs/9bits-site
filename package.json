@@ -9,8 +9,9 @@
     "lint": "biome lint",
     "test": "playwright test --grep-invert @links",
     "test:build": "node --test build.test.mjs",
+    "test:blocklist": "node --test scripts/blocklist.test.mjs",
     "test:links": "playwright test --grep @links",
-    "check": "npm run lint && npm run test:build && wrangler deploy --dry-run && npm test",
+    "check": "npm run lint && npm run test:build && npm run test:blocklist && wrangler deploy --dry-run && npm test",
     "deploy": "npm run check && wrangler deploy"
   },
   "devDependencies": {
